@@ -33,7 +33,7 @@ function App() {
   useEffect(() => {
 
     Promise.all([
-      fetch('https://dummyjson.com/products?limit=100')
+      fetch('https://dummyjson.com/products?limit=0')
         .then(res => {
           if (!res.ok) throw new Error('Products API Error');
           return res.json();
