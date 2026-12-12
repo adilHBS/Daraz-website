@@ -32,37 +32,46 @@ function App() {
   // Fetch Products + Carts API
   useEffect(() => {
 
-    Promise.all([
-      fetch('https://dummyjson.com/products?limit=0')
-        .then(res => {
-          if (!res.ok) throw new Error('Products API Error');
-          return res.json();
-        }),
+   
+useEffect(() => {
 
-      fetch('https://dummyjson.com/carts')
-        .then(res => {
-          if (!res.ok) throw new Error('Carts API Error');
-          return res.json();
-        })
-    ])
+  Promise.all([
+    fetch('https://dummyjson.com/products?limit=0')
+      .then(res => {
+        if (!res.ok) throw new Error('Products API Error');
+        return res.json();
+      }),
 
-      .then(([productData, cartData]) => {
-
-        setProducts(productData.products);
-        setFilteredProducts(productData.products);
-
-        setCarts(cartData.carts);
-
-        setLoading(false);
-
+    fetch('https://dummyjson.com/carts')
+      .then(res => {
+        if (!res.ok) throw new Error('Carts API Error');
+        return res.json();
       })
+  ])
 
-      .catch(error => {
-        console.error('API Error:', error);
-        setLoading(false);
-      });
+    .then(([productData, cartData]) => {
 
-  }, []);
+      console.log('Total Products:', productData.total);
+      console.log('Fetched Products:', productData.products.length);
+
+      console.log('Total Carts:', cartData.total);
+      console.log('Fetched Carts:', cartData.carts.length);
+
+      setProducts(productData.products);
+      setFilteredProducts(productData.products);
+
+      setCarts(cartData.carts);
+
+      setLoading(false);
+
+    })
+
+    .catch(error => {
+      console.error('API Error:', error);
+      setLoading(false);
+    });
+
+}, []);
 
   // Search Logic
   const handleSearch = (e) => {
